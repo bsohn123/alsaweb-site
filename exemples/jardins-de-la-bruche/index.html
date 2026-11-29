@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Les Jardins de la Bruche</title>
+<meta name="description" content="Paysagiste dans la vallée de la Bruche : création de jardins, terrasses et murets en grès, entretien à l'année.">
+<link rel="preload" href="fonts/familjen-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE  calme, artisanal, sûr de lui : un paysagiste qui montre ses jardins plutôt que d'en parler
+   IDEA   l'almanach du jardinier : le même jardin traverse les quatre saisons, chaque saison a son travail
+   PICTURE le jardin plein écran qui change de saison au scroll, puis des curseurs avant/après
+   COLOUR blanc, mousse profonde #2c3a26 en bandes pleines, grès rose #a24b3a pour l'action, pierre #eeeae3
+   TYPE   Familjen Grotesk (titres) + Public Sans (texte)
+   LAYOUT photo plein cadre et panneau blanc en bas à gauche ; sur téléphone, panneau pleine largeur sous l'image */
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/familjen-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/familjen-grotesk-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/public-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/public-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/public-sans-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121610);--ink:light-dark(#1d2419,#ebe7df);--muted:light-dark(#575e51,#a9ad9f);--moss:light-dark(#2c3a26,#1a2316);--on-moss:#eef0e6;--gres:light-dark(#a24b3a,#e3907a);--gres-btn:#a24b3a;--stone:light-dark(#eeeae3,#1b2019);--line:light-dark(#d8d3c9,#2e3529);--panel:light-dark(#ffffff,#161b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,3.6vw,46px);font-weight:700}
+h2{font-size:clamp(30px,3.4vw,44px);font-weight:700}
+h3{font-size:21px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-inline:max(5vw,16px)}
+.lede{font-size:17px;color:var(--muted);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px "Public Sans",sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn-main{background:var(--gres-btn);color:#fff}
+.btn-main:hover{background:#8a3d2f}
+.btn-ghost{border-color:currentColor;background:transparent;color:inherit}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gres);outline-offset:2px}
+.demo{background:var(--stone);color:var(--muted);font-size:13px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;height:64px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px "Familjen Grotesk",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.logo svg{width:30px;height:30px;color:var(--moss)}
+:root[data-theme=dark] .logo svg{color:#9fb58f}
+.links{display:flex;gap:22px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.sm{display:none}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
+.seasons{position:relative;height:340vh}
+.stick{position:sticky;top:64px;height:calc(100svh - 64px);overflow:hidden;background:#3b4532}
+.stick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.stick img.on{opacity:1}
+.hero-card{position:absolute;left:max(5vw,16px);bottom:clamp(16px,4vw,48px);width:min(500px,calc(100% - 32px));background:var(--panel);border-radius:6px;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+.hero-card .lede{font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.sea{display:flex;gap:4px;border-top:1px solid var(--line);padding-top:14px;flex-wrap:wrap}
+.sea button{flex:1 1 0;min-height:44px;border:0;background:none;font:500 15px "Public Sans",sans-serif;color:var(--muted);border-radius:4px;cursor:pointer;white-space:nowrap}
+.sea button[aria-pressed=true]{background:var(--moss);color:var(--on-moss)}
+.sea-note{font-size:14px;color:var(--muted);min-height:2.6em}
+.sea-note b{color:var(--ink);font-weight:600}
+.prog{position:absolute;right:max(5vw,16px);top:24px;display:grid;gap:8px}
+.prog i{display:block;width:4px;height:34px;border-radius:2px;background:rgba(255,255,255,.45)}
+.prog i.on{background:#fff}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.intro p.big{font-size:clamp(20px,2vw,24px);line-height:1.45;color:var(--ink);font-family:"Familjen Grotesk",sans-serif;font-weight:500}
+.ba-list{display:grid;gap:clamp(48px,6vw,80px);margin-top:44px}
+.ba-item{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ba-item:nth-child(2){grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.ba-item:nth-child(2) .ba{order:2}
+.ba{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--stone);--p:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--p))}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--p);width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#fff;display:grid;place-items:center;pointer-events:none;box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.ba .knob svg{width:22px;height:22px;color:#2c3a26}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .tag{position:absolute;top:14px;padding:4px 10px;border-radius:4px;background:rgba(20,24,18,.72);color:#fff;font-size:13px;font-weight:600;pointer-events:none}
+.ba .t1{left:14px}.ba .t2{right:14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:14px;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:600}
+.ba-text{display:grid;gap:12px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:44px}
+.svc figure{margin:0;display:grid;gap:14px;align-content:start}
+.svc img{aspect-ratio:4/5;object-fit:cover;border-radius:6px;width:100%}
+.svc p{color:var(--muted);font-size:15px}
+.svc ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.method{background:var(--stone)}
+.m-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:40px}
+.m-grid img{border-radius:6px;position:sticky;top:96px}
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step .when{font-weight:600;color:var(--gres);font-size:15px}
+.step p{color:var(--muted);font-size:15px;margin-top:6px}
+.care{background:var(--moss);color:var(--on-moss)}
+.care .lede{color:#c9cfbd}
+.c-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:40px;align-items:start}
+.plans{display:grid;gap:10px}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;width:100%;text-align:left;padding:18px 20px;border-radius:6px;border:1.5px solid rgba(238,240,230,.22);background:transparent;color:inherit;font:inherit;cursor:pointer}
+.plan[aria-pressed=true]{border-color:#eef0e6;background:rgba(238,240,230,.08)}
+.plan b{font:600 19px "Familjen Grotesk",sans-serif}
+.plan .pr{font:600 19px "Familjen Grotesk",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plan span.d{grid-column:1/-1;font-size:14px;color:#c9cfbd}
+.calc{background:#eef0e6;color:#1d2419;border-radius:6px;padding:clamp(22px,3vw,32px);display:grid;gap:16px}
+.calc label{font-weight:600;font-size:15px}
+.calc .row{display:flex;align-items:center;gap:10px}
+.calc input{width:9em;font:600 18px "Public Sans",sans-serif;padding:10px 12px;border:1.5px solid #9aa08f;border-radius:4px;background:#fff;color:#1d2419}
+.res{font:700 clamp(44px,6vw,64px)/1 "Familjen Grotesk",sans-serif;letter-spacing:-.03em;color:#2c3a26;white-space:nowrap}
+.calc small{font-size:13px;color:#4c5346;line-height:1.5;display:block}
+.zone-fig{position:relative;height:190px;margin-top:28px}
+.zone-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.quote{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
+.contact{display:grid;gap:6px;margin-top:28px;font-size:15px}
+.contact b{font-weight:600}
+form{display:grid;gap:22px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(20px,3vw,32px)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+legend,.lbl{font-weight:600;font-size:15px;padding:0;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer;white-space:nowrap}
+.chips input:checked+span{background:var(--moss);border-color:var(--moss);color:var(--on-moss)}
+.chips input:focus-visible+span{outline:3px solid var(--gres);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f{display:grid;gap:6px}
+.f input,.f textarea{font:16px "Public Sans",sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+.f textarea{min-height:96px;resize:vertical}
+.drop{display:grid;gap:10px;border:1.5px dashed var(--line);border-radius:6px;padding:16px;font-size:15px;color:var(--muted)}
+.drop input{font-size:15px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:4px}
+.err{color:var(--gres);font-size:14px;font-weight:600}
+.done{display:none;gap:12px;background:var(--stone);border-radius:6px;padding:22px}
+.done.on{display:grid}
+.done ul{margin:0;padding-left:18px}
+footer{background:var(--moss);color:var(--on-moss);font-size:15px}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.foot p{color:#c9cfbd}
+.foot a{color:#eef0e6}
+.credit{border-top:1px solid rgba(238,240,230,.18);margin-top:36px;padding-top:20px;font-size:13px;color:#c9cfbd;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:900px){.links{display:none}.intro,.ba-item,.m-grid,.c-grid,.quote{grid-template-columns:minmax(0,1fr)}.ba-item:nth-child(2){grid-template-columns:minmax(0,1fr)}.ba-item:nth-child(2) .ba{order:0}.m-grid img{position:static}.svc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.lg{display:none}.sm{display:inline}.nav{gap:12px}.logo{font-size:17px}.nav .btn{padding:0 14px}.seasons{height:300vh}.stick{height:calc(100svh - 64px)}.hero-card{left:0;right:0;bottom:0;width:100%;border-radius:0;gap:12px;padding:20px 16px}.prog{top:16px}.stick img{height:calc(100% - var(--ch,46%));object-position:50% 70%}.acts .btn-ghost{display:none}.hero-card h1{font-size:30px}.svc{grid-template-columns:minmax(0,1fr)}.svc img{aspect-ratio:16/10}.step{grid-template-columns:minmax(0,1fr);gap:4px}.two,.foot{grid-template-columns:minmax(0,1fr)}.sea button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.stick img{transition:none}.seasons{height:auto}.stick{position:relative;top:0}}
+</style>
+</head>
+<body>
+<div class="demo">Site de démonstration réalisé par <a href="https://alsaweb.fr">Alsaweb</a> : l'entreprise, les chantiers et les tarifs sont fictifs.</div>
+<header>
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26c6-6 12-8 26-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M16 22C14 13 18 6 27 4c1 9-3 16-11 18Z" fill="currentColor"/><path d="M16 22c2-5 5-9 9-13" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>Les Jardins de la Bruche</a>
+    <div class="links"><a href="#realisations">Réalisations</a><a href="#services">Services</a><a href="#entretien">Entretien</a><a href="#zone">Zone</a></div>
+    <a class="btn btn-main" href="#devis"><span class="lg">Devis gratuit</span><span class="sm">Devis</span></a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="seasons" id="saisons" aria-label="Le jardin au fil des saisons">
+  <div class="stick">
+    <img class="on" src="img/printemps.webp" alt="Jardin d'une maison à colombages au printemps, pommier en fleurs">
+    <img src="img/ete.webp" alt="Le même jardin en été, massifs de lavande et d'hortensias">
+    <img src="img/automne.webp" alt="Le même jardin en automne, feuillage orangé et graminées dorées">
+    <img src="img/hiver.webp" alt="Le même jardin en hiver, sous une fine couche de neige">
+    <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="hero-card">
+      <h1>Un jardin pensé pour les quatre saisons.</h1>
+      <p class="lede">Création, terrasses en grès et entretien de jardins, de la vallée de la Bruche à l'ouest de Strasbourg.</p>
+      <div class="acts"><a class="btn btn-main" href="#devis">Demander un devis</a><a class="btn btn-ghost" href="#realisations">Voir les réalisations</a></div>
+      <div class="sea" role="group" aria-label="Choisir une saison">
+        <button type="button" data-i="0" aria-pressed="true">Printemps</button><button type="button" data-i="1" aria-pressed="false">Été</button><button type="button" data-i="2" aria-pressed="false">Automne</button><button type="button" data-i="3" aria-pressed="false">Hiver</button>
+      </div>
+      <p class="sea-note" id="seaNote" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap intro">
+    <h2>On dessine votre jardin pour qu'il soit beau en mars comme en décembre.</h2>
+    <p class="big">Floraisons étalées, feuillages d'automne, structures qui tiennent l'hiver : chaque plante est choisie pour votre sol, votre exposition et le temps que vous voulez y passer.</p>
+  </div>
+</section>
+
+<section class="band" id="realisations" style="padding-top:0">
+  <div class="wrap">
+    <h2>Avant, après.</h2>
+    <p class="lede" style="margin-top:14px">Faites glisser le curseur sur chaque photo.</p>
+    <div class="ba-list" id="baList"></div>
+  </div>
+</section>
+
+<section class="band" id="services" style="padding-top:0">
+  <div class="wrap">
+    <h2>Ce qu'on fait pour vous</h2>
+    <div class="svc">
+      <figure><img src="img/mains.webp" alt="Mains gantées plantant une vivace" loading="lazy"><h3>Création de jardins</h3><p>Du terrain nu au jardin fini, avec un seul interlocuteur.</p><ul><li>Plan dessiné et liste des végétaux</li><li>Plantations, haies, arbres fruitiers</li><li>Gazon, arrosage automatique</li></ul></figure>
+      <figure><img src="img/muret.webp" alt="Muret en pierre sèche de grès rose en construction" loading="lazy"><h3>Terrasses et murets en grès</h3><p>La pierre du pays, posée pour durer des générations.</p><ul><li>Murets en pierre sèche</li><li>Dallages et pas japonais</li><li>Escaliers et bordures</li></ul></figure>
+      <figure><img src="img/haie.webp" alt="Jardinier taillant une haie de charmes en automne" loading="lazy"><h3>Entretien à l'année</h3><p>Le même jardinier à chaque passage, qui connaît votre jardin.</p><ul><li>Tonte et taille des haies</li><li>Taille des fruitiers en hiver</li><li>Désherbage sans produits chimiques</li></ul></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band method">
+  <div class="wrap">
+    <h2>Comment se passe un projet</h2>
+    <div class="m-grid">
+      <img src="img/plan.webp" alt="Plan de jardin dessiné à la main sur la table du paysagiste">
+      <div class="steps">
+        <div class="step"><span class="when">Sous 10 jours</span><div><h3>Visite sur place, gratuite</h3><p>On mesure, on regarde le sol et l'exposition, et surtout on vous écoute : enfants, chien, potager, temps disponible.</p></div></div>
+        <div class="step"><span class="when">Sous 3 semaines</span><div><h3>Plan et devis détaillé</h3><p>Un plan dessiné, la liste des végétaux et un devis poste par poste. Vous savez exactement ce que vous payez.</p></div></div>
+        <div class="step"><span class="when">Le chantier</span><div><h3>Une équipe, un chef de chantier joignable</h3><p>Planning annoncé à l'avance, terrain laissé propre chaque soir, voisins prévenus.</p></div></div>
+        <div class="step"><span class="when">La saison suivante</span><div><h3>Suivi et garantie de reprise</h3><p>On repasse vérifier les plantations. Un végétal qui ne reprend pas dans l'année est remplacé.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band care" id="entretien">
+  <div class="wrap">
+    <h2>Un contrat d'entretien, et le jardin reste beau sans y penser.</h2>
+    <p class="lede" style="margin-top:14px">Les passages sont calés sur les saisons. Vous n'avez rien à demander.</p>
+    <div class="c-grid">
+      <div class="plans" id="plans"></div>
+      <div class="calc">
+        <label for="cost">Coût annuel de votre entretien</label>
+        <div class="row"><input id="cost" type="number" inputmode="numeric" min="0" step="10" value="1290"><span>€ par an</span></div>
+        <div><span style="font-size:15px;font-weight:600">Après crédit d'impôt, il vous revient à</span><div class="res" id="res">645 €</div></div>
+        <small id="resNote"></small>
+        <small>Crédit d'impôt de 50 % sur les petits travaux de jardinage des particuliers, dans la limite de 5 000 € de dépenses par an, quand l'entreprise est déclarée « services à la personne ».</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="zone">
+  <div class="wrap">
+    <h2>On intervient le long de la Bruche</h2>
+    <p class="lede" style="margin-top:14px">De Schirmeck à l'ouest de Strasbourg, à moins de 30 minutes de notre dépôt de Molsheim. Plus loin ? Demandez quand même.</p>
+    <div class="zone-fig" id="zoneFig" role="img" aria-label="Communes desservies le long de la Bruche, de Schirmeck à Strasbourg"><svg id="zoneSvg"></svg></div>
+  </div>
+</section>
+
+<section class="band" id="devis" style="background:var(--stone)">
+  <div class="wrap quote">
+    <div>
+      <h2>Parlez-nous de votre jardin</h2>
+      <p class="lede" style="margin-top:14px">Deux minutes suffisent. Les photos de votre terrain nous permettent de préparer la visite et de vous donner une première fourchette de prix.</p>
+      <div class="contact"><span><b>Téléphone</b> 03 88 00 00 00</span><span><b>E-mail</b> contact@jardins-bruche.fr</span><span><b>Réponse</b> sous 48 h ouvrées</span></div>
+    </div>
+    <div>
+      <form id="qf" novalidate>
+        <fieldset><legend>Votre projet</legend><div class="chips" data-name="projet"></div></fieldset>
+        <fieldset><legend>Surface du jardin</legend><div class="chips" data-name="surface"></div></fieldset>
+        <fieldset><legend>Budget envisagé</legend><div class="chips" data-name="budget"></div></fieldset>
+        <fieldset><legend>Pour quand ?</legend><div class="chips" data-name="delai"></div></fieldset>
+        <div class="drop"><label class="lbl" for="photos">Photos du terrain (facultatif)</label><input id="photos" type="file" accept="image/*" multiple><div class="thumbs" id="thumbs"></div></div>
+        <div class="two">
+          <div class="f"><label class="lbl" for="nom">Nom</label><input id="nom" autocomplete="name"></div>
+          <div class="f"><label class="lbl" for="commune">Commune du chantier</label><input id="commune" autocomplete="address-level2"></div>
+          <div class="f"><label class="lbl" for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel"></div>
+          <div class="f"><label class="lbl" for="mail">E-mail</label><input id="mail" type="email" autocomplete="email"></div>
+        </div>
+        <div class="f"><label class="lbl" for="msg">Quelques mots sur vos envies</label><textarea id="msg" placeholder="Une terrasse pour l'été, un coin potager, une haie pour se cacher des voisins…"></textarea></div>
+        <p class="err" id="err" hidden></p>
+        <button class="btn btn-main" type="submit">Envoyer ma demande</button>
+      </form>
+      <div class="done" id="done" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="foot">
+      <div><p style="color:#eef0e6;font:700 20px 'Familjen Grotesk',sans-serif;margin-bottom:8px">Les Jardins de la Bruche</p><p>Paysagiste à Molsheim. Création, terrasses en grès, entretien de jardins.</p></div>
+      <div><p style="color:#eef0e6;font-weight:600;margin-bottom:8px">Contact</p><p>03 88 00 00 00<br>contact@jardins-bruche.fr<br>Lundi au vendredi, 7 h 30 – 17 h</p></div>
+      <div><p style="color:#eef0e6;font-weight:600;margin-bottom:8px">Le site</p><p><a href="#realisations">Réalisations</a><br><a href="#entretien">Contrats d'entretien</a><br><a href="#devis">Demander un devis</a></p></div>
+    </div>
+    <div class="credit"><span>Entreprise fictive · visuels générés par IA</span><span>Conçu par <a href="https://alsaweb.fr">Alsaweb</a></span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Saisons */
+const notes=[['Printemps','plantations, semis du gazon, paillage des massifs.'],['Été','arrosage, tonte haute, taille légère des vivaces.'],['Automne','plantation des arbres, division des vivaces, ramassage des feuilles.'],['Hiver','taille des fruitiers, plans et devis pour le printemps.']];
+const sec=$('#saisons'),imgs=[...sec.querySelectorAll('.stick img')],bars=[...sec.querySelectorAll('.prog i')],btns=[...sec.querySelectorAll('.sea button')];
+let cur=-1;
+const setSeason=i=>{if(i===cur)return;cur=i;imgs.forEach((m,k)=>m.classList.toggle('on',k===i));bars.forEach((b,k)=>b.classList.toggle('on',k<=i));btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#seaNote').innerHTML='<b>'+notes[i][0]+' au jardin :</b> '+notes[i][1]};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const onScroll=()=>{if(reduce)return;const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;const p=Math.min(Math.max(-r.top/Math.max(span,1),0),.999);setSeason(Math.floor(p*4))};
+addEventListener('scroll',onScroll,{passive:true});
+btns.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(reduce){setSeason(i);return}const span=sec.offsetHeight-innerHeight;scrollTo({top:sec.offsetTop-64+span*(i+.5)/4,behavior:'smooth'});setSeason(i)}));
+setSeason(0);
+const card=sec.querySelector('.hero-card'),stk=sec.querySelector('.stick');const cro=new ResizeObserver(()=>stk.style.setProperty('--ch',(card.offsetHeight-2)+'px'));cro.observe(card);
+
+/* Avant / après */
+const works=[
+ {t:'Terrasse et massifs à Dachstein',d:"Un terrain nu après construction, devenu une terrasse en pierre naturelle bordée de bacs en acier corten, de graminées et d'un bouleau.",a:'terrasse-avant',b:'terrasse-apres',f:[['Surface','120 m²'],['Durée','3 semaines'],['Matériaux','pierre naturelle, acier corten']]},
+ {t:'Cour de ferme à Rosheim',d:"Une cour bétonnée rendue à son vieux poirier : dallage en grès rose de réemploi, fougères, rosiers grimpants et auge en pierre.",a:'cour-avant',b:'cour-apres',f:[['Surface','85 m²'],['Durée','4 semaines'],['Matériaux','grès rose de réemploi']]}
+];
+$('#baList').innerHTML=works.map((w,i)=>`<article class="ba-item"><div class="ba"><img src="img/${w.a}.webp" alt="${esc(w.t)}, avant les travaux" loading="lazy"><img class="after" src="img/${w.b}.webp" alt="${esc(w.t)}, après les travaux" loading="lazy"><span class="tag t1">Avant</span><span class="tag t2">Après</span><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span><input type="range" id="ba${i}" min="0" max="100" value="50" aria-label="Comparer avant et après : ${esc(w.t)}"></div><div class="ba-text"><h3>${esc(w.t)}</h3><p style="color:var(--muted)">${esc(w.d)}</p><div class="facts">${w.f.map(x=>`<span>${esc(x[0])} <b>${esc(x[1])}</b></span>`).join('')}</div></div></article>`).join('');
+document.querySelectorAll('.ba input').forEach(r=>r.addEventListener('input',()=>r.parentElement.style.setProperty('--p',r.value+'%')));
+
+/* Entretien */
+const plans=[{n:'Essentiel',p:690,d:'4 passages par an : tonte de printemps, taille des haies, nettoyage d\'automne.'},{n:'Saison',p:1290,d:'8 passages d\'avril à novembre, tonte comprise, désherbage des massifs.'},{n:'Sérénité',p:1890,d:'Un passage par mois toute l\'année, taille des fruitiers en hiver incluse.'}];
+const cost=$('#cost'),fmt=n=>Math.round(n).toLocaleString('fr-FR')+' €';
+const calc=()=>{const v=Math.max(0,+cost.value||0),base=Math.min(v,5000);$('#res').textContent=fmt(v-base*.5);$('#resNote').textContent='Crédit d\'impôt : '+fmt(base*.5)+(v>5000?' (plafond de 5 000 € atteint).':'.');document.querySelectorAll('.plan').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===v))};
+$('#plans').innerHTML=plans.map(p=>`<button type="button" class="plan" data-p="${p.p}" aria-pressed="false"><b>${p.n}</b><span class="pr">${fmt(p.p)} / an</span><span class="d">${p.d}</span></button>`).join('')+'<small style="color:#c9cfbd;font-size:13px">Tarifs d\'exemple pour un jardin d\'environ 500 m².</small>';
+document.querySelectorAll('.plan').forEach(b=>b.addEventListener('click',()=>{cost.value=b.dataset.p;calc()}));
+cost.addEventListener('input',calc);calc();
+
+/* Zone */
+const towns=['Schirmeck','Urmatt','Mutzig','Molsheim','Dachstein','Ernolsheim','Holtzheim','Strasbourg-Ouest'];
+const fig=$('#zoneFig'),svg=$('#zoneSvg');
+const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight,v=W<600,n=towns.length,css=getComputedStyle(document.documentElement);let path='',dots='';
+ if(!v){const x0=70,x1=W-90,ym=H/2;const pt=i=>{const x=x0+(x1-x0)*i/(n-1);return[x,ym+Math.sin(i*1.3)*22]};
+  path='M'+Array.from({length:60},(_,k)=>{const t=k/59*(n-1),x=x0+(x1-x0)*t/(n-1);return x.toFixed(1)+','+(ym+Math.sin(t*1.3)*22).toFixed(1)}).join(' L');
+  dots=towns.map((t,i)=>{const[x,y]=pt(i),up=i%2===0,hq=t==='Molsheim';return`<circle cx="${x}" cy="${y}" r="${hq?9:6}" fill="${hq?'var(--gres)':'var(--bg)'}" stroke="var(--moss)" stroke-width="3"/><text x="${x}" y="${up?y-24:y+36}" text-anchor="middle" font-size="15" font-weight="${hq?700:500}" fill="var(--ink)">${t}${hq?' · dépôt':''}</text>`}).join('');}
+ else{const y0=22,y1=H-22,xm=34;fig.style.height=Math.max(380,n*48)+'px';
+  path='M'+Array.from({length:60},(_,k)=>{const t=k/59*(n-1);return(xm+Math.sin(t*1.3)*10).toFixed(1)+','+(y0+(y1-y0)*t/(n-1)).toFixed(1)}).join(' L');
+  dots=towns.map((t,i)=>{const y=y0+(y1-y0)*i/(n-1),x=xm+Math.sin(i*1.3)*10,hq=t==='Molsheim';return`<circle cx="${x}" cy="${y}" r="${hq?9:6}" fill="${hq?'var(--gres)':'var(--bg)'}" stroke="var(--moss)" stroke-width="3"/><text x="${xm+34}" y="${y+5}" font-size="15" font-weight="${hq?700:500}" fill="var(--ink)">${t}${hq?' · dépôt':''}</text>`}).join('');}
+ svg.innerHTML=`<path d="${path}" fill="none" stroke="#7fa3b8" stroke-width="${v?6:8}" stroke-linecap="round" opacity=".55"/>${dots}`;};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+/* Formulaire */
+const opts={projet:['Création de jardin','Terrasse ou muret','Entretien régulier','Plantation de haie','Autre'],surface:['Moins de 200 m²','200 à 500 m²','500 à 1 000 m²','Plus de 1 000 m²'],budget:['Moins de 5 000 €','5 000 à 15 000 €','15 000 à 30 000 €','Plus de 30 000 €','Je ne sais pas'],delai:['Ce printemps','Cette année','Pas pressé']};
+document.querySelectorAll('.chips').forEach(c=>{const nm=c.dataset.name;c.innerHTML=opts[nm].map((o,i)=>`<label><input type="radio" name="${nm}" id="${nm}${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')});
+$('#photos').addEventListener('change',e=>{const t=$('#thumbs');t.innerHTML='';[...e.target.files].slice(0,8).forEach(f=>{const im=new Image();im.alt='Photo envoyée';im.src=URL.createObjectURL(f);t.appendChild(im)})});
+$('#qf').addEventListener('submit',e=>{e.preventDefault();const val=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||'';const g=id=>$('#'+id).value.trim();const err=$('#err');
+ const miss=[];if(!val('projet'))miss.push('le type de projet');if(!g('nom'))miss.push('votre nom');if(!g('commune'))miss.push('la commune');if(!g('tel')&&!g('mail'))miss.push('un téléphone ou un e-mail');
+ if(miss.length){err.hidden=false;err.textContent='Il manque '+miss.join(', ')+'.';return}err.hidden=true;
+ const rows=[['Projet',val('projet')],['Surface',val('surface')],['Budget',val('budget')],['Délai',val('delai')],['Commune',g('commune')],['Photos',$('#photos').files.length+' jointe(s)']].filter(r=>r[1]&&r[1]!=='0 jointe(s)');
+ const d=$('#done');d.innerHTML=`<h3>Merci ${esc(g('nom'))}, votre demande est prête.</h3><ul>${rows.map(r=>`<li><b>${esc(r[0])} :</b> ${esc(r[1])}</li>`).join('')}</ul><p>Le paysagiste vous rappelle sous 48 h ouvrées pour fixer la visite.</p><p style="font-size:13px;color:var(--muted)">Démonstration : aucune donnée n'est envoyée.</p>`;d.classList.add('on');$('#qf').style.display='none';d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+}
+</script>
+</body>
+</html>
