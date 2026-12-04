@@ -24,7 +24,7 @@
     bilan.textContent = '';
     bilan.appendChild(document.createTextNode('Votre route : '));
     var b = document.createElement('strong'); b.textContent = NOMS[n]; bilan.appendChild(b);
-    bilan.appendChild(document.createTextNode(', ' + PRIX[n] + (forfait ? ', puis dès 35 € par mois.' : '.')));
+    bilan.appendChild(document.createTextNode(', ' + PRIX[n] + (forfait ? ', puis dès 39 € par mois.' : '.')));
   }
 
   puces.forEach(function (p) {

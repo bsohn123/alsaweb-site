@@ -1,0 +1,62 @@
+/* Espace client (accueil) : choix artisan / commerçant, téléphone d'exemple, atouts, programme pilote.
+   Reprend la palette de site.css et le cadre de téléphone .tr-tel de trouve.css. */
+
+/* Accroche : « Vous êtes artisan / commerçant » */
+.heros-profil{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:22px}
+.heros-profil>span{font-size:14px;font-weight:600;color:var(--brume);margin-right:4px}
+a.pastille{display:inline-flex;align-items:center;text-decoration:none}
+
+/* En-tête de section */
+.espace{position:relative;z-index:1}
+.espace-tete{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,96px);align-items:end}
+.espace-tete .titre-bloc{max-width:15ch}
+.espace-tete .titre-bloc em{font-style:italic;color:var(--gres)}
+.espace-tete .chapeau{margin-top:0}
+.espace-choix{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.espace-choix>span{font-size:14px;font-weight:600;color:var(--brume);margin-right:4px}
+@media (max-width:900px){.espace-tete{grid-template-columns:1fr}}
+
+/* Sans JavaScript, les deux profils restent visibles ; avec, seul le profil choisi s'affiche */
+.espace.js-profil[data-profil="artisan"] [data-pour="commercant"],
+.espace.js-profil[data-profil="commercant"] [data-pour="artisan"]{display:none}
+
+/* Téléphone et atouts */
+.espace-scene{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;margin-top:clamp(40px,6vw,72px)}
+@media (max-width:760px){.espace-scene{grid-template-columns:1fr;justify-items:center}}
+.esp-tel{--fond-app:#F6F3EE;--app-encre:#1C2620;--app-gris:#5E6A62;--app-filet:#E4DDD3;--app-accent:#1F4A33;--app-gres:#9A3F2E}
+.esp-ecran{background:var(--fond-app);color:var(--app-encre);gap:12px;padding:50px 14px 12px}
+.esp-haut{display:grid;gap:2px;padding:0 4px}
+.esp-haut span{font-size:12px;color:var(--app-gris)}
+.esp-haut strong{font-family:var(--titre);font-weight:400;font-size:21px;line-height:1.1}
+.esp-chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.esp-chiffres div{background:#fff;border:1px solid var(--app-filet);border-radius:14px;padding:9px 8px;display:grid;gap:1px;text-align:center}
+.esp-chiffres b{font-family:var(--titre);font-weight:400;font-size:22px;line-height:1.1;color:var(--app-accent)}
+.esp-chiffres span{font-size:11px;color:var(--app-gris)}
+.esp-carte{background:#fff;border:1px solid var(--app-filet);border-radius:16px;overflow:hidden}
+.esp-carte img{width:100%;height:104px;object-fit:cover}
+.esp-carte div{padding:10px 12px 12px;display:grid;gap:2px}
+.esp-carte strong{font-size:13.5px}
+.esp-carte span{font-size:11.5px;color:var(--app-gris)}
+.esp-carte .esp-bouton{justify-self:start;margin-top:8px;padding:6px 12px;border-radius:999px;background:var(--app-accent);color:#fff;font-size:12px;font-weight:600}
+.esp-libelle{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--app-gris);padding:0 4px;margin-top:2px}
+.esp-liste{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.esp-liste li{background:#fff;border:1px solid var(--app-filet);border-left:3px solid var(--app-gres);border-radius:12px;padding:8px 10px;display:grid;gap:1px}
+.esp-liste b{font-size:12.5px}
+.esp-liste span{font-size:11.5px;color:var(--app-gris)}
+.esp-onglets{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px 4px 4px;border-top:1px solid var(--app-filet);font-size:10.5px;text-align:center;color:var(--app-gris)}
+.esp-onglets .actif{color:var(--app-accent);font-weight:700}
+
+.espace-atouts{list-style:none;margin:0;padding:0;display:grid;gap:26px;max-width:46ch}
+.espace-atouts li{display:grid;gap:6px;padding-left:22px;border-left:2px solid var(--chaussee)}
+.espace-atouts b{font-family:var(--titre);font-weight:400;font-size:clamp(24px,2.4vw,30px);line-height:1.1}
+.espace-atouts span{color:var(--brume);line-height:1.55}
+
+/* Programme pilote */
+.pilote{margin-top:clamp(48px,7vw,88px);border-radius:24px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media (max-width:900px){.pilote{grid-template-columns:1fr}}
+.pilote-borne{color:var(--gres-fonce)}
+.pilote h3{font-size:clamp(32px,3.6vw,44px);margin:12px 0 18px;max-width:14ch}
+.pilote-texte p:not(.borne){color:var(--encre-2);font-size:18px;line-height:1.55;max-width:40ch}
+.pilote-texte p+p{margin-top:12px}
+.pilote-texte strong{color:var(--encre)}
+.pilote-formulaire .btn{width:100%}
