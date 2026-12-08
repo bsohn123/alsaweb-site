@@ -1,5 +1,5 @@
 /**
- * Alsaweb — Worker Cloudflare
+ * Sohn Digital — Worker Cloudflare
  *
  * Sert le site statique (ASSETS) et ajoute :
  *  - POST /api/maquette              : reçoit une demande de maquette (ou de démo immersive)
@@ -8,7 +8,7 @@
  *  - POST /api/agent/demandes/:id/echec : l'agent signale une demande qu'il ne peut pas traiter
  *  - GET  /admin/:id?s=…             : page de relecture pour Baptiste (lien signé reçu par e-mail)
  *  - POST /admin/:id/valider|refaire : envoie la maquette au prospect, ou la renvoie à l'agent
- *  - <slug>.alsaweb.fr ou /m/<slug>  : la maquette privée du prospect
+ *  - <slug>.sohn-digital.com ou /m/<slug>  : la maquette privée du prospect
  *
  * Rien n'est envoyé au prospect sans la validation de Baptiste.
  *
@@ -24,21 +24,32 @@ const ACTIVITES = ['Restaurant', 'Commerce', 'Artisan', 'Hébergement', 'Autre',
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const domaine = env.DOMAINE || 'alsaweb.fr';
+    const domaine = env.DOMAINE || 'sohn-digital.com';
     const hote = url.hostname.toLowerCase();
 
-    // Une seule adresse officielle pour Google : https://alsaweb.fr (sans www, en https).
+    // Une seule adresse officielle pour Google : https://sohn-digital.com (sans www, en https).
     // Les accès en http:// ou par www. sont redirigés définitivement (301).
     if ((hote === domaine || hote === 'www.' + domaine) && (url.protocol === 'http:' || hote !== domaine)) {
       return Response.redirect(`https://${domaine}${url.pathname}${url.search}`, 301);
     }
 
+    // Anciennes adresses (alsaweb.fr pendant la transition) :
+    // redirection définitive vers la même page sur le domaine officiel. Liste dans wrangler.jsonc.
+    const anciens = (env.ANCIENS_DOMAINES || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+    const ancien = anciens.find(a => hote === a || hote.endsWith('.' + a));
+    if (ancien) {
+      // Une maquette déjà envoyée sur <nom>.alsaweb.fr garde son adresse : elle passe sur /m/<nom>.
+      const sous = hote === ancien || hote === 'www.' + ancien ? '' : hote.slice(0, -(ancien.length + 1));
+      const chemin = sous ? `/m/${sous}` : url.pathname;
+      return Response.redirect(`https://${domaine}${chemin}${url.search}`, 301);
+    }
+
     try {
-      // 1. Maquette sur sous-domaine : winstub-le-cerf-k7q2.alsaweb.fr
+      // 1. Maquette sur sous-domaine : winstub-le-cerf-k7q2.sohn-digital.com
       if (env.SOUS_DOMAINES === '1' && hote.endsWith('.' + domaine) && hote !== 'www.' + domaine) {
         return servirMaquette(hote.slice(0, -(domaine.length + 1)), url, env);
       }
-      // 2. Maquette sur chemin : alsaweb.fr/m/winstub-le-cerf-k7q2
+      // 2. Maquette sur chemin : sohn-digital.com/m/winstub-le-cerf-k7q2
       const m = url.pathname.match(/^\/m\/([a-z0-9-]{3,64})\/?$/);
       if (m) return servirMaquette(m[1], url, env);
 
@@ -51,7 +62,7 @@ export default {
     } catch (e) {
       console.error(e);
       if (url.pathname.startsWith('/api/')) return json({ ok: false, erreur: 'Erreur interne.' }, 500);
-      return pageSimple('Un problème est survenu', "Réessayez dans un instant, ou écrivez à contact@alsaweb.fr.", 500);
+      return pageSimple('Un problème est survenu', "Réessayez dans un instant, ou écrivez à contact@sohn-digital.com.", 500);
     }
 
     return env.ASSETS.fetch(request);
@@ -90,7 +101,7 @@ async function creerDemande(request, env, ctx) {
   const ip = request.headers.get('CF-Connecting-IP') || 'inconnue';
   const cleIp = `ip:${await empreinte(ip)}:${new Date().toISOString().slice(0, 10)}`;
   const nb = parseInt((await env.MAQUETTES.get(cleIp)) || '0', 10);
-  if (nb >= MAX_PAR_JOUR_ET_IP) return json({ ok: false, erreur: "Plusieurs demandes ont déjà été envoyées aujourd'hui. Écrivez directement à contact@alsaweb.fr." }, 429);
+  if (nb >= MAX_PAR_JOUR_ET_IP) return json({ ok: false, erreur: "Plusieurs demandes ont déjà été envoyées aujourd'hui. Écrivez directement à contact@sohn-digital.com." }, 429);
   ctx.waitUntil(env.MAQUETTES.put(cleIp, String(nb + 1), { expirationTtl: 86400 }));
 
   const id = crypto.randomUUID();
@@ -259,7 +270,7 @@ function pastille(d) {
   // Ajoutée à chaque maquette : la rappeler comme provisoire, et donner un moyen de répondre.
   const wa = `https://wa.me/33750482176?text=${encodeURIComponent(`Bonjour Baptiste, j'ai vu la maquette de ${d.etablissement}.`)}`;
   return `<div style="position:fixed;z-index:2147483647;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 24px);padding:8px 8px 8px 14px;border-radius:999px;background:#13221A;color:#EFE4D4;font:500 14px/1.3 system-ui,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)">
-<span>Maquette provisoire, préparée par Alsaweb</span>
+<span>Maquette provisoire, préparée par Sohn Digital</span>
 <a href="${wa}" style="background:#E39A82;color:#13221A;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:600">Elle me plaît</a>
 <a href="tel:+33750482176" style="color:#EFE4D4;padding:8px 10px">07 50 48 21 76</a></div>`;
 }
@@ -267,7 +278,7 @@ function pastille(d) {
 function maquetteAbsente(enPreparation) {
   return pageSimple(
     enPreparation ? 'Votre maquette est en préparation' : 'Maquette introuvable',
-    enPreparation ? 'Elle vous sera envoyée par e-mail dès qu’elle est prête. Une question ? 07 50 48 21 76.' : 'Cette adresse ne correspond à aucune maquette. Vérifiez le lien reçu par e-mail, ou écrivez à contact@alsaweb.fr.',
+    enPreparation ? 'Elle vous sera envoyée par e-mail dès qu’elle est prête. Une question ? 07 50 48 21 76.' : 'Cette adresse ne correspond à aucune maquette. Vérifiez le lien reçu par e-mail, ou écrivez à contact@sohn-digital.com.',
     404,
   );
 }
@@ -314,8 +325,8 @@ Ouvrez-la sur votre téléphone : c'est là que vos clients la verront. Les text
 Elle vous plaît ? Répondez simplement à cet e-mail, ou appelez-moi au 07 50 48 21 76 : je vous prépare un devis à prix fixe. Elle ne vous plaît pas ? Dites-le-moi aussi, on s'arrête là, sans engagement.
 
 Baptiste Sohn
-Alsaweb, Holtzheim
-alsaweb.fr`;
+Sohn Digital, Holtzheim
+sohn-digital.com`;
   const html = `<div style="font:16px/1.6 Georgia,serif;color:#1C2620;max-width:560px">
 <p>Bonjour ${esc(prenom)},</p>
 <p>Comme promis, voici la première version du site de <b>${esc(d.etablissement)}</b> :</p>
@@ -323,7 +334,7 @@ alsaweb.fr`;
 <p style="font-family:monospace;color:#4C5A51">${lien}</p>
 <p>Ouvrez-la sur votre téléphone : c'est là que vos clients la verront. Les textes et les photos sont provisoires ; on les remplace ensuite par les vôtres.</p>
 <p>Elle vous plaît ? Répondez simplement à cet e-mail, ou appelez-moi au <a href="tel:+33750482176">07 50 48 21 76</a> : je vous prépare un devis à prix fixe. Elle ne vous plaît pas ? Dites-le-moi aussi, on s'arrête là, sans engagement.</p>
-<p>Baptiste Sohn<br>Alsaweb, Holtzheim<br><a href="https://alsaweb.fr">alsaweb.fr</a></p></div>`;
+<p>Baptiste Sohn<br>Sohn Digital, Holtzheim<br><a href="https://sohn-digital.com">sohn-digital.com</a></p></div>`;
   return envoyerEmail(env, { to: d.email, reply_to: env.EMAIL_BAPTISTE, subject: `Votre maquette ${d.etablissement} est prête`, text, html });
 }
 
@@ -332,7 +343,7 @@ async function envoyerEmail(env, { to, subject, text, html, reply_to }) {
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: env.EMAIL_EXPEDITEUR || 'Alsaweb <maquette@alsaweb.fr>', to: [to], subject, text, html, reply_to: reply_to || env.EMAIL_BAPTISTE }),
+    body: JSON.stringify({ from: env.EMAIL_EXPEDITEUR || 'Sohn Digital <maquette@sohn-digital.com>', to: [to], subject, text, html, reply_to: reply_to || env.EMAIL_BAPTISTE }),
   });
   if (!r.ok) console.error('Resend', r.status, await r.text());
   return r.ok;
@@ -341,11 +352,11 @@ async function envoyerEmail(env, { to, subject, text, html, reply_to }) {
 /* ---------- Outils ---------- */
 
 function adresseMaquette(slug, env) {
-  const dom = env.DOMAINE || 'alsaweb.fr';
+  const dom = env.DOMAINE || 'sohn-digital.com';
   return env.SOUS_DOMAINES === '1' ? `https://${slug}.${dom}` : `https://${dom}/m/${slug}`;
 }
 async function lienApercu(d, env) { return `${adresseMaquette(d.slug, env)}?apercu=${await signer(`apercu:${d.id}`, env)}`; }
-async function lienAdmin(d, env) { return `https://${env.DOMAINE || 'alsaweb.fr'}/admin/${d.id}?s=${await signer(`admin:${d.id}`, env)}`; }
+async function lienAdmin(d, env) { return `https://${env.DOMAINE || 'sohn-digital.com'}/admin/${d.id}?s=${await signer(`admin:${d.id}`, env)}`; }
 
 async function lireDemande(id, env) { const v = await env.MAQUETTES.get(`demande:${id}`); return v ? JSON.parse(v) : null; }
 async function ecrireDemande(d, env) { await env.MAQUETTES.put(`demande:${d.id}`, JSON.stringify(d), { expirationTtl: UN_AN }); }
@@ -392,13 +403,13 @@ function json(obj, status = 200) {
 }
 function pageSimple(titre, corps, status = 200, brut = false) {
   return new Response(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>${titre} | Alsaweb</title><style>
+<title>${titre} | Sohn Digital</title><style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#13221A;color:#EFE4D4;font:17px/1.6 system-ui,sans-serif;padding:24px}
 main{max-width:620px;width:100%}h1{font:400 40px/1.1 Georgia,serif;margin:0 0 16px}h2{font:400 24px Georgia,serif;margin:28px 0 8px}
 a{color:#E39A82}table{border-collapse:collapse;width:100%;margin:12px 0 24px}th,td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-bottom:1px solid #2C4236}th{color:#A3B5A8;font-weight:500;width:130px}
 .b{display:inline-block;margin:6px 0;padding:12px 20px;border-radius:999px;border:1.5px solid #EFE4D4;background:none;color:#EFE4D4;font:600 16px system-ui;text-decoration:none;cursor:pointer}
 .plein{background:#E39A82;border-color:#E39A82;color:#13221A}form{margin:16px 0}label{display:block;margin:20px 0 6px}
 textarea{width:100%;box-sizing:border-box;font:inherit;padding:12px;border-radius:12px;border:1px solid #2C4236;background:#1A2C22;color:#EFE4D4}
-</style></head><body><main><h1>${titre}</h1>${brut ? corps : `<p>${esc(corps)}</p>`}<p style="margin-top:32px"><a href="https://alsaweb.fr">alsaweb.fr</a></p></main></body></html>`,
+</style></head><body><main><h1>${titre}</h1>${brut ? corps : `<p>${esc(corps)}</p>`}<p style="margin-top:32px"><a href="https://sohn-digital.com">sohn-digital.com</a></p></main></body></html>`,
   { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' } });
 }

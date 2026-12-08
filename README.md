@@ -1,9 +1,31 @@
-# alsaweb.fr
+# sohn-digital.com
 
-Site vitrine d'Alsaweb : création de sites internet pour les commerces et artisans d'Alsace.
+Site vitrine de Sohn Digital : création de sites internet pour les commerces et artisans d'Alsace.
 Version « La Route des sites » (novembre 2026).
 
 HTML, CSS et JavaScript sans étape de compilation, plus un petit Worker Cloudflare pour la maquette automatique.
+
+## Changement de nom : Alsaweb → Sohn Digital (décembre 2026)
+
+Le site s'appelle désormais Sohn Digital, sur `sohn-digital.com`. Le Worker garde son nom technique `alsaweb-site`
+(le renommer créerait un nouveau Worker et détacherait les domaines) ; idem pour la classe CSS `cta-alsaweb` et la variable `ALSAWEB_AGENT_TOKEN`, invisibles des visiteurs.
+
+Mise en service. L'ordre compte : dès la fusion dans `main`, alsaweb.fr redirige vers sohn-digital.com,
+qui doit donc déjà être relié au Worker (étapes 1 et 2) :
+
+1. **Domaine sur Cloudflare** : fait le 8 décembre 2026. `sohn-digital.com` (acheté chez Hostinger) est dans Cloudflare,
+   offre Free, serveurs de noms `jade.ns.cloudflare.com` et `lewis.ns.cloudflare.com` saisis chez Hostinger.
+   Attendre que la zone passe en « Active ». Supprimer alors dans DNS → Records les enregistrements de parking importés
+   de Hostinger (`A` sur `sohn-digital.com`, `CNAME` `www`) : sinon l'ajout du domaine au Worker est refusé.
+2. **Relier le domaine au Worker.** Workers & Pages → `alsaweb-site` → Settings → Domains & Routes → Add → Custom domain :
+   `sohn-digital.com`, puis `www.sohn-digital.com`. Garder `alsaweb.fr` relié : il redirige désormais page par page vers `sohn-digital.com` (variable `ANCIENS_DOMAINES`).
+3. **E-mail.** Zone `sohn-digital.com` → Email → Email Routing : créer `contact@sohn-digital.com` → votre Gmail
+   (accepter de remplacer les enregistrements `MX` et `TXT` de parking importés de Hostinger). Tester depuis une autre adresse que ce Gmail.
+4. **Google.** Search Console : ajouter la propriété `sohn-digital.com` (type domaine), puis dans l'ancienne propriété `alsaweb.fr` → Paramètres → Changement d'adresse.
+   Fiche Google Business : nouveau nom et nouveau site. Bing Webmaster Tools : importer depuis Search Console.
+5. **Fin de transition** (date convenue avec Alsa-Web) : retirer `alsaweb.fr` de `ANCIENS_DOMAINES` et du Worker, et ne pas renouveler le domaine.
+
+`img/partage.jpg` (image de partage) a été refaite avec le nouveau nom. Les visuels du dossier `instagram/` portent encore l'ancien nom : ne pas les republier tels quels.
 
 ## Contenu
 
@@ -50,20 +72,20 @@ Le parcours : le prospect remplit le formulaire → la demande est enregistrée 
 vous recevez un e-mail avec un aperçu et un bouton « Valider et envoyer » (ou « Refaire » avec vos consignes) →
 le prospect reçoit sa maquette par e-mail, à une adresse privée. Rien ne part sans votre validation.
 
-1. **Stockage.** Tableau de bord Cloudflare → Storage & Databases → KV → Create : `alsaweb-maquettes`.
+1. **Stockage.** Tableau de bord Cloudflare → Storage & Databases → KV → Create : `sohn-digital-maquettes`.
    Copiez son identifiant, puis dans `wrangler.jsonc` décommentez le bloc `kv_namespaces` et collez l'identifiant.
 2. **Secrets.** Workers & Pages → `alsaweb-site` → Settings → Variables and Secrets → ajouter, en type *Secret* :
    - `AGENT_TOKEN` : une longue suite aléatoire (par exemple le résultat de `openssl rand -hex 32`) ;
    - `SIGNATURE_SECRET` : une autre suite aléatoire, différente (signe les liens de relecture) ;
    - `RESEND_API_KEY` : voir l'étape 3.
-3. **Envoi des e-mails (Resend, offre gratuite).** Créez un compte sur resend.com, ajoutez le domaine `alsaweb.fr`,
+3. **Envoi des e-mails (Resend, offre gratuite).** Créez un compte sur resend.com, ajoutez le domaine `sohn-digital.com`,
    copiez les enregistrements DNS qu'il donne dans le DNS Cloudflare, attendez la vérification, puis créez une clé d'API.
-   Les e-mails partent de `maquette@alsaweb.fr` ; les réponses arrivent sur `contact@alsaweb.fr`.
+   Les e-mails partent de `maquette@sohn-digital.com` ; les réponses arrivent sur `contact@sohn-digital.com`.
 4. **L'agent de nuit.** Créez une tâche planifiée Claude chaque soir (par exemple 23 h 40) avec le contenu de
    `agent/maquette-de-nuit.md`, et la variable d'environnement `ALSAWEB_AGENT_TOKEN` égale à `AGENT_TOKEN`.
-5. **Adresses en sous-domaine (facultatif).** Par défaut, les maquettes sont sur `alsaweb.fr/m/<nom>`.
-   Pour `<nom>.alsaweb.fr` : DNS Cloudflare → ajouter un enregistrement `AAAA`, nom `*`, contenu `100::`, proxy activé ;
-   puis Workers → `alsaweb-site` → Domains & Routes → Add route : `*.alsaweb.fr/*`, zone `alsaweb.fr` ;
+5. **Adresses en sous-domaine (facultatif).** Par défaut, les maquettes sont sur `sohn-digital.com/m/<nom>`.
+   Pour `<nom>.sohn-digital.com` : DNS Cloudflare → ajouter un enregistrement `AAAA`, nom `*`, contenu `100::`, proxy activé ;
+   puis Workers → `alsaweb-site` → Domains & Routes → Add route : `*.sohn-digital.com/*`, zone `sohn-digital.com` ;
    enfin passez `SOUS_DOMAINES` à `"1"` dans `wrangler.jsonc`.
 
 Chaque adresse de maquette se termine par quatre caractères aléatoires (`au-cerf-dor-k7q2`) : impossible à deviner.

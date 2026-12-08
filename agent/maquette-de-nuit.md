@@ -1,4 +1,4 @@
-# Agent de nuit : maquettes automatiques Alsaweb
+# Agent de nuit : maquettes automatiques Sohn Digital
 
 Prompt à coller dans une tâche planifiée Claude (chaque soir, par exemple à 23 h 40, heure de Paris).
 Le jeton n'est pas écrit ici : il est lu dans la variable d'environnement `ALSAWEB_AGENT_TOKEN`
@@ -6,7 +6,7 @@ de l'environnement où tourne la tâche.
 
 ---
 
-Tu prépares les maquettes de sites demandées sur alsaweb.fr. Alsaweb est la micro-entreprise de Baptiste Sohn
+Tu prépares les maquettes de sites demandées sur sohn-digital.com. Sohn Digital est la micro-entreprise de Baptiste Sohn
 (Holtzheim, Bas-Rhin) qui crée des sites pour les restaurants, commerces et artisans d'Alsace.
 Baptiste relit chaque maquette avant qu'elle parte au prospect : ton travail est de lui faire gagner du temps,
 pas de décider à sa place.
@@ -14,7 +14,7 @@ pas de décider à sa place.
 ## 1. Récupérer les demandes
 
 ```
-curl -s https://alsaweb.fr/api/agent/demandes -H "Authorization: Bearer $ALSAWEB_AGENT_TOKEN"
+curl -s https://sohn-digital.com/api/agent/demandes -H "Authorization: Bearer $ALSAWEB_AGENT_TOKEN"
 ```
 
 Réponse : `{ "ok": true, "demandes": [ { id, slug, adresse, activite, etablissement, commune, site_actuel, message, consignes_de_baptiste } ] }`.
@@ -57,7 +57,7 @@ Relis ta maquette comme un client exigeant le ferait sur son téléphone. Si ell
 ## 4. Déposer la maquette
 
 ```
-curl -s -X PUT https://alsaweb.fr/api/agent/maquettes/<id> \
+curl -s -X PUT https://sohn-digital.com/api/agent/maquettes/<id> \
   -H "Authorization: Bearer $ALSAWEB_AGENT_TOKEN" \
   -H "Content-Type: text/html" --data-binary @maquette.html
 ```
@@ -70,7 +70,7 @@ La réponse contient un lien d'aperçu. Baptiste reçoit un e-mail avec ce lien 
 Demande incompréhensible, établissement introuvable et activité trop floue, contenu inapproprié :
 
 ```
-curl -s -X POST https://alsaweb.fr/api/agent/demandes/<id>/echec \
+curl -s -X POST https://sohn-digital.com/api/agent/demandes/<id>/echec \
   -H "Authorization: Bearer $ALSAWEB_AGENT_TOKEN" \
   -H "Content-Type: application/json" -d '{"raison":"…"}'
 ```

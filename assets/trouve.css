@@ -94,13 +94,13 @@
 @keyframes tr-monte{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.trouve-col.joue .tape,.trouve-col.joue .ap{animation:none}}
 
-/* L'enjeu : la phrase-choc à gauche, ce qu'Alsaweb fait à droite */
+/* L'enjeu : la phrase-choc à gauche, ce que Sohn Digital fait à droite */
 .trouve-enjeu{margin-top:clamp(80px,10vw,140px);padding-top:40px;border-top:1px solid var(--chaussee);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:start}
 @media (max-width:900px){.trouve-enjeu{grid-template-columns:1fr}}
 .trouve-choc{font:400 clamp(32px,3.6vw,48px)/1.08 var(--titre);letter-spacing:-.02em;text-wrap:balance}
 .trouve-choc em{color:var(--gres)}
 
-/* Ce qu'Alsaweb fait pour l'un et pour l'autre */
+/* Ce que Sohn Digital fait pour l'un et pour l'autre */
 .trouve-deux>h3{font-size:clamp(26px,2.6vw,32px);line-height:1.15}
 .trouve-deux-grille{margin-top:24px;display:grid;gap:22px}
 .trouve-deux h4{margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--chaussee);font:600 14px var(--texte);color:var(--brume)}
