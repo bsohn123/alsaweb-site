@@ -13,15 +13,15 @@
     "run_worker_first": true
   },
   "vars": {
-    "DOMAINE": "sohn-digital.fr",
+    "DOMAINE": "sohn-digital.com",
     // Domaines redirigés (301) vers DOMAINE, page par page. Chacun doit être relié au Worker
     // (Domains & Routes → Add custom domain). Retirer alsaweb.fr à la fin de la transition.
-    "ANCIENS_DOMAINES": "alsaweb.fr,sohndigital.fr",
-    // Passer à "1" une fois le DNS joker *.sohn-digital.fr et la route du Worker ajoutés (README, étape 5).
-    // Tant que c'est "0", les maquettes sont servies sur sohn-digital.fr/m/<nom>.
+    "ANCIENS_DOMAINES": "alsaweb.fr",
+    // Passer à "1" une fois le DNS joker *.sohn-digital.com et la route du Worker ajoutés (README, étape 5).
+    // Tant que c'est "0", les maquettes sont servies sur sohn-digital.com/m/<nom>.
     "SOUS_DOMAINES": "0",
-    "EMAIL_EXPEDITEUR": "Baptiste, Sohn Digital <maquette@sohn-digital.fr>",
-    "EMAIL_BAPTISTE": "contact@sohn-digital.fr"
+    "EMAIL_EXPEDITEUR": "Baptiste, Sohn Digital <maquette@sohn-digital.com>",
+    "EMAIL_BAPTISTE": "contact@sohn-digital.com"
   }
   // Étape 1 du README : créer l'espace KV puis décommenter ce bloc avec son identifiant.
   // Tant qu'il est commenté, le site fonctionne et le formulaire de maquette passe par Formspree.

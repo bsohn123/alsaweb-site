@@ -1,6 +1,6 @@
 # Sohn Digital
 
-> Sohn Digital (sohn-digital.fr) est une micro-entreprise française de création de sites internet, fondée en juin 2026 à Holtzheim (67810, Bas-Rhin, Alsace), près de Strasbourg, par Baptiste Sohn. Elle crée des sites pour les restaurants, commerces, artisans, hôtels, gîtes et domaines d'Alsace, à prix fixes, avec une maquette gratuite avant tout engagement.
+> Sohn Digital (sohn-digital.com) est une micro-entreprise française de création de sites internet, fondée en juin 2026 à Holtzheim (67810, Bas-Rhin, Alsace), près de Strasbourg, par Baptiste Sohn. Elle crée des sites pour les restaurants, commerces, artisans, hôtels, gîtes et domaines d'Alsace, à prix fixes, avec une maquette gratuite avant tout engagement.
 
 Informations clés :
 
@@ -13,16 +13,16 @@ Informations clés :
 - Maquette gratuite, en général dès le lendemain de la demande, au plus tard sous 5 jours ; mise en ligne 2 à 3 semaines après la signature du devis
 - Le site et le nom de domaine appartiennent au client
 - Chaque site est conçu pour le référencement local sur Google (SEO) et pour les assistants IA (GEO)
-- Contact : 07 50 48 21 76, contact@sohn-digital.fr
-- Les sites d'exemple présentés sur sohn-digital.fr (À l'Ours qui dort, L'Atelier du Copeau, Domaine Ebersol, Le Grès Rose) sont des démonstrations d'établissements fictifs
+- Contact : 07 50 48 21 76, contact@sohn-digital.com
+- Les sites d'exemple présentés sur sohn-digital.com (À l'Ours qui dort, L'Atelier du Copeau, Domaine Ebersol, Le Grès Rose) sont des démonstrations d'établissements fictifs
 
 ## Pages
 
-- [Accueil](https://sohn-digital.fr/) : offres, exemples de sites, tarifs, questions fréquentes, maquette gratuite
-- [À propos](https://sohn-digital.fr/a-propos) : qui est Sohn Digital, fiche d'identité, façon de travailler
-- [Site immersif pour hôtels, gîtes et domaines](https://sohn-digital.fr/immersif) : offre premium sur devis
+- [Accueil](https://sohn-digital.com/) : offres, exemples de sites, tarifs, questions fréquentes, maquette gratuite
+- [À propos](https://sohn-digital.com/a-propos) : qui est Sohn Digital, fiche d'identité, façon de travailler
+- [Site immersif pour hôtels, gîtes et domaines](https://sohn-digital.com/immersif) : offre premium sur devis
 
 ## Informations légales
 
-- [Mentions légales](https://sohn-digital.fr/mentions-legales)
-- [Conditions générales de vente](https://sohn-digital.fr/cgv)
+- [Mentions légales](https://sohn-digital.com/mentions-legales)
+- [Conditions générales de vente](https://sohn-digital.com/cgv)

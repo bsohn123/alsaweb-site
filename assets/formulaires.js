@@ -108,7 +108,7 @@
     function montrerErreur(msg) {
       var prec = form.querySelector('.form-erreur'); if (prec) prec.remove();
       var p = document.createElement('p'); p.className = 'form-erreur'; p.setAttribute('role', 'alert');
-      p.textContent = msg || "L'envoi n'a pas fonctionné. Réessayez, ou écrivez directement à contact@sohn-digital.fr.";
+      p.textContent = msg || "L'envoi n'a pas fonctionné. Réessayez, ou écrivez directement à contact@sohn-digital.com.";
       form.appendChild(p);
     }
     function termine(adr, viaSecours) {
@@ -187,7 +187,7 @@
       .catch(function () {
         btn.disabled = false; btn.textContent = libelle;
         var p = document.createElement('p'); p.className = 'form-erreur'; p.setAttribute('role', 'alert');
-        p.textContent = "L'envoi n'a pas fonctionné. Réessayez, ou écrivez directement à contact@sohn-digital.fr.";
+        p.textContent = "L'envoi n'a pas fonctionné. Réessayez, ou écrivez directement à contact@sohn-digital.com.";
         audit.appendChild(p);
       });
   });

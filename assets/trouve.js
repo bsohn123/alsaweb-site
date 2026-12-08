@@ -97,7 +97,7 @@
       })
       .catch(function () {
         btn.disabled = false; btn.textContent = libelle;
-        erreur("L'envoi n'a pas fonctionné. Réessayez, ou écrivez directement à contact@sohn-digital.fr.");
+        erreur("L'envoi n'a pas fonctionné. Réessayez, ou écrivez directement à contact@sohn-digital.com.");
       });
   });
 })();
