@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Charge, l'appli de muscu qui calcule ta prochaine série | Labo Alsaweb</title>
-<meta name="description" content="Charge, appli de musculation conçue et développée par Baptiste (Alsaweb). Page de démonstration interactive.">
+<title>Charge, l'appli de muscu qui calcule ta prochaine série | Labo Sohn Digital</title>
+<meta name="description" content="Charge, appli de musculation conçue et développée par Baptiste (Sohn Digital). Page de démonstration interactive.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#111111">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -173,7 +173,7 @@ legend{padding:0;margin-bottom:8px}
 </head>
 <body>
 
-<p class="labo-note" id="labo-note" hidden><span>Charge est un projet personnel de Baptiste, Alsaweb. Page de démonstration.</span><a href="/#labo">Retour au site d'Alsaweb</a></p>
+<p class="labo-note" id="labo-note" hidden><span>Charge est un projet personnel de Baptiste, Sohn Digital. Page de démonstration.</span><a href="/#labo">Retour au site de Sohn Digital</a></p>
 
 <section class="hero noir">
   <div class="hero-lignes" aria-hidden="true"></div>
@@ -317,7 +317,7 @@ legend{padding:0;margin-bottom:8px}
 <footer class="noir" style="padding:32px 0 44px;border-top:1px solid var(--line-dark);color:var(--muted-dark)">
   <div class="env" style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 40px">
     <span class="d n62" style="font-size:28px;color:var(--bg)">Charge</span>
-    <p style="font-size:14px">Appli web pour iPhone, conçue et développée par Baptiste, <a href="/" target="_top">Alsaweb</a>.</p>
+    <p style="font-size:14px">Appli web pour iPhone, conçue et développée par Baptiste, <a href="/" target="_top">Sohn Digital</a>.</p>
   </div>
 </footer>
 
@@ -331,11 +331,11 @@ legend{padding:0;margin-bottom:8px}
   var e1rm = function (w, r) { return w * (1 + r / 30); };
   var relancer = function (el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
-  // Bandeau de retour quand la page n'est pas ouverte dans la fenêtre d'Alsaweb
+  // Bandeau de retour quand la page n'est pas ouverte dans la fenêtre de Sohn Digital
   var dansCadre = true;
   try { dansCadre = window.self !== window.top; } catch (e) { /* dans un cadre */ }
   if (!dansCadre) $('labo-note').hidden = false;
-  // Ouverte dans la fenêtre d'Alsaweb : Échap la referme
+  // Ouverte dans la fenêtre de Sohn Digital : Échap la referme
   if (dansCadre) document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') window.parent.postMessage('labo-fermer', location.origin);
   });
